@@ -1,0 +1,12 @@
+# 运行期依赖（版本下限按当前验证可用的安装版本锁定，避免大版本 API 漂移）
+chromadb>=1.2,<2.0
+librosa>=0.11,<0.12
+numpy>=2.0,<3.0
+Pillow>=10.0
+rapidfuzz>=3.0
+resampy>=0.4.2
+scikit-learn>=1.7,<2.0
+sounddevice>=0.4.6
+soundfile>=0.12.1
+tkinterdnd2>=0.4
+jieba>=0.42.1

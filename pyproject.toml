@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio-manage-tool"
+version = "2.0.0"
+description = "本地音效库管理、索引与检索工具（以音搜音 + 文本搜音）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "chromadb>=1.2,<2.0",
+    "librosa>=0.11,<0.12",
+    "numpy>=2.0,<3.0",
+    "Pillow>=10.0",
+    "rapidfuzz>=3.0",
+    "resampy>=0.4.2",
+    "scikit-learn>=1.7,<2.0",
+    "sounddevice>=0.4.6",
+    "soundfile>=0.12.1",
+    "tkinterdnd2>=0.4",
+    "jieba>=0.42.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+build = [
+    "pyinstaller>=6.0",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# 选取常用规则集：pyflakes(F)、pycodestyle(E/W)、isort(I)、bugbear(B)、pyupgrade(UP)
+select = ["E", "W", "F", "I", "B", "UP"]
+ignore = [
+    "E501",  # 行宽交给格式化处理，不硬性报错
+]
+
+[tool.ruff.lint.per-file-ignores]
+# GUI 模块大量使用 tkinter 的延迟引用与回调，放宽部分检查
+"src/app/main.py" = ["B008", "E402"]

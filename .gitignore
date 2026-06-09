@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+ENV/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Local application state
+library_paths.json
+sound_keywords.json
+chroma_db/
+.wave_cache/
+
+# Build artifacts (PyInstaller output; build/ itself is source and IS tracked)
+/build/build/
+/build/dist/
+src/build/
+src/dist/
+dist/
+*.egg-info/
+*.spec.bak
+*.manifest
+*.log
+*.exe
+*.pkg
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local test/output data
+*.sqlite3
+*.db
+*.npz
+
+# Feature/scaler caches generated inside each library
+features.npy
+scaler.pkl
+metadata.json
